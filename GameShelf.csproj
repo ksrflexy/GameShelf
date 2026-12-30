@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Program.cs" /><Compile Include="Performance.cs" />
+    <Compile Include="Style.cs" />
     <Compile Include="Extra.cs" /><Compile Include="Audio.cs" /><EmbeddedResource Include="Players.txt"><LogicalName>Players.txt</LogicalName></EmbeddedResource>
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Drawing" />

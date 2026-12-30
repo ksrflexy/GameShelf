@@ -1,4 +1,5 @@
-GameShelf • FlexyLabs | 0.3.0 önizleme
+GameShelf • FlexyLabs | 0.4.0 önizleme
+Kütüphanenin altındaki renk noktalarıyla temayı değiştir. Seçim yerel olarak kaydedilir.
 Windows 10/11 x64, .NET Framework 4.8. ZIP'i çıkar, GameShelf.exe'yi normal kullanıcı olarak aç.
 İmzasız test sürümü. Kaynağı src klasöründe. Güvenlik korumalarını kapatma.
 

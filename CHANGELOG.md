@@ -1,4 +1,6 @@
-## GameShelf 0.3.0 • Windows x64 preview
+## GameShelf 0.4.0 • Windows x64 preview
+
+Five new palettes, rounded controls and player avatars. Click a color below your library to switch themes instantly. Your choice is remembered locally.
 
 **Download GameShelf-win-x64.zip**, extract it and run GameShelf.exe. Requires .NET Framework 4.8. Unsigned preview with Turkish controls for the new tools.
 

@@ -13,7 +13,7 @@ partial class App {
  void Page(bool audio){
  var existing=audio?mixer:arena;
  if(existing==null){
- work=new Panel{Dock=DockStyle.Fill,BackColor=Navy};
+ work=new SoftPanel{Audio=audio,Dock=DockStyle.Fill,BackColor=Navy};
  Controls.Add(work);
  var page=work;
  Btn("‹  GameShelf",26,20,145,()=>page.Hide());
@@ -26,11 +26,11 @@ partial class App {
  TControl PutIn<TControl>(TControl c,int x,int y,int w,int h) where TControl:Control{
  c.SetBounds(x,y,w,h);work.Controls.Add(c);return c;}
  Label Txt(string s,int x,int y,int w,int h,int size=14){
- return PutIn(new Label{Text=s,Font=Face(size,true),ForeColor=Ink,TextAlign=ContentAlignment.MiddleLeft},x,y,w,h);}
+ return PutIn(new Label{BackColor=Color.Transparent,Text=s,Font=Face(size,size>=16||size==14),ForeColor=Ink,TextAlign=ContentAlignment.MiddleLeft},x,y,w,h);}
  Button Btn(string s,int x,int y,int w,Action f,bool hot=false){
- var b=PutIn(new Button{Text=s,Font=Face(14,true),FlatStyle=FlatStyle.Flat,BackColor=hot?Accent:Card,ForeColor=hot?Navy:Ink},x,y,w,39);
+ var b=PutIn(new Pill{Text=s,Font=Face(14,true),FlatStyle=FlatStyle.Flat,BackColor=hot?Accent:Card,ForeColor=hot?Navy:Ink},x,y,w,39);
  b.FlatAppearance.BorderSize=0;b.Click+=(o,e)=>Run(f);return b;}
- TextBox Input(int x,int y,int w){return PutIn(new TextBox{BackColor=Card,ForeColor=Ink,Font=Face(17),BorderStyle=BorderStyle.FixedSingle},x,y,w,30);}
+ TextBox Input(int x,int y,int w){return PutIn(new TextBox{BackColor=Card,ForeColor=Ink,Font=Face(17),BorderStyle=BorderStyle.None},x+8,y+3,w-16,30);}
  static string[][] Data(){
  using(var r=new StreamReader(typeof(App).Assembly.GetManifestResourceStream("Players.txt")))
  return r.ReadToEnd().Split(new[]{'\n'},StringSplitOptions.RemoveEmptyEntries).Select(l=>l.Trim().Split('|')).ToArray();}
@@ -39,14 +39,14 @@ partial class App {
  void Profiles(){
  var all=Data();string game="CS2";string[] cur=null;
  Txt("Oyuncu ara",26,63,238,25,13);var search=Input(26,92,238);var names=PutIn(new ListBox{BackColor=Card,ForeColor=Ink,BorderStyle=BorderStyle.None,Font=Face(17),IntegralHeight=false},26,133,238,370);
- var title=Txt("",290,83,490,43,24);title.ForeColor=Accent;
+ ListStyle(names,false);var title=Txt("",290,83,426,43,24);title.ForeColor=Accent;
  var stats=Txt("",290,132,510,32,16);
  Txt("Kendi DPI değerin",290,174,155,32);
- var dpi=PutIn(new NumericUpDown{Minimum=50,Maximum=64000,Value=800,Increment=50},453,178,90,30);
+ var dpi=PutIn(new NumericUpDown{BackColor=Card,ForeColor=Ink,BorderStyle=BorderStyle.None,Minimum=50,Maximum=64000,Value=800,Increment=50},453,178,90,30);
  var calc=Txt("",551,172,245,34);
  var code=Input(290,220,500);code.ReadOnly=true;
  var help=Txt("",290,303,501,76);
- var msg=Txt("",290,388,506,50);msg.ForeColor=Accent;
+ var msg=Txt("",290,397,506,50);msg.ForeColor=Accent;
  Action update=()=>{
  if(cur==null)return;
  calc.Text="Sens   "+Sens(cur,(int)dpi.Value);};
@@ -56,7 +56,7 @@ partial class App {
  cur=all.First(a=>a[0]==game&&a[1]==names.Text);
  title.Text=game+"    /    "+cur[1];
  stats.Text=cur[2]+" DPI     •     Sens "+cur[3]+"     •     "+cur[4]+"     •     "+(Num(cur[2])*Num(cur[3])).ToString("0.##")+" eDPI";
- code.Text=cur[5];msg.Text="";update();};
+ code.Text=cur[5];msg.Text="DPI değerini gir ve ayarını kopyala.";update();};
  Action reload=()=>{
  cur=null;names.Items.Clear();title.Text="Eşleşme yok";calc.Text=stats.Text=code.Text=msg.Text="";
  help.Text=game=="CS2"?"Oyun → Nişangâh → Paylaş / İçe aktar. Önce eski kodunu kaydet. Hassasiyet komutunu geliştirici konsoluna yapıştır.":"Ayarlar → Nişangâh → Profil kodunu içe aktar. Hassasiyeti Genel sekmesinden, çözünürlüğü Video sekmesinden ayarla.";
@@ -88,7 +88,7 @@ partial class App {
  var label=Input(26,120,173);var url=Input(209,120,425);
  Txt("Liste adı",26,149,171,25,13);Txt("Spotify çalma listesi bağlantısı",210,149,410,25,13);
  var lists=PutIn(new ListBox{BackColor=Card,ForeColor=Ink,BorderStyle=BorderStyle.None,IntegralHeight=false},26,183,425,105);
- var saved=Read("playlist-links").Split('\n').Select(x=>x.Trim().Split('|')).Where(x=>x.Length==2&&Playlist("spotify:playlist:"+x[1])!=null).ToList();
+ ListStyle(lists,true);var saved=Read("playlist-links").Split('\n').Select(x=>x.Trim().Split('|')).Where(x=>x.Length==2&&Playlist("spotify:playlist:"+x[1])!=null).ToList();
  Action render=()=>{lists.Items.Clear();foreach(var a in saved)lists.Items.Add(a[0]);if(saved.Count>0)lists.SelectedIndex=0;};
  Action save=()=>{Keep("playlist-links",string.Join("\n",saved.Select(a=>string.Join("|",a))));render();};render();
  Btn("Liste ekle",645,114,146,()=>{var id=Playlist(url.Text);if(id==null||string.IsNullOrWhiteSpace(label.Text)||label.Text.Contains("|"))throw new Exception("Ad ve geçerli Spotify liste bağlantısı gir.");saved.Insert(0,new[]{label.Text.Trim(),id});save();url.Clear();label.Clear();},true);
@@ -97,7 +97,7 @@ partial class App {
  Btn("Önceki",464,239,100,()=>Audio.Media(12));Btn("Oynat / Dur",573,239,118,()=>Audio.Media(14));Btn("Sonraki",700,239,91,()=>Audio.Media(11));
  Txt("OTOMATİK SES   /   CS2 + VALORANT",26,307,500,32).ForeColor=Accent;
  Txt("Oyun sırasında Spotify ses tavanı (%)",26,345,303,34);
- var cap=PutIn(new NumericUpDown{Minimum=1,Maximum=100,Value=40},331,350,70,30);
+ var cap=PutIn(new NumericUpDown{BackColor=Card,ForeColor=Ink,BorderStyle=BorderStyle.None,Minimum=1,Maximum=100,Value=40},331,350,70,30);
  var preview=Txt("",26,390,760,48,16);preview.ForeColor=Accent;
  Action levels=()=>{float value=(float)cap.Value;
  preview.Text=string.Format("Ses tavanı     Oyun  %{0}       •       Shift  %{1:0.#}       •       Sol tık veya yüksek ses  %{2:0.#}",value,value*Audio.Factor(true,false),value*Audio.Factor(false,true));};

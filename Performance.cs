@@ -1,3 +1,4 @@
+using GameShelf;
 using System;
 using System.Drawing;
 using System.Diagnostics;
@@ -64,7 +65,7 @@ class Pulse:Form {
  if(PowerSetActiveScheme(IntPtr.Zero,ref high)!=0){File.Delete(backup);throw new Exception("Plan mevcut değil veya erişim yok.");}
  changed=true;status.Text="Yüksek performans açık. Normal çıkışta önceki plana dönülecek.";
  }
- Color card=Color.FromArgb(32,33,49),light=Color.FromArgb(192,180,255);
+ Color card {get{return App.Card;}} Color light {get{return App.Ink;}}
  Label live,status,net,result;
  ListView list=new ListView();
  TextBox target=new TextBox();
@@ -73,9 +74,9 @@ class Pulse:Form {
  bool Ask(string s){return MessageBox.Show(this,s,"GameShelf",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes;}
  void Safe(Action a){try{a();}catch(Exception ex){MessageBox.Show(this,ex.Message,"GameShelf");}}
  Label L(string s,int x,int y,int width,int height,int size=10){
- var l=new Label{Text=s,Bounds=new Rectangle(x,y,width,height),Font=new Font("Segoe UI",size),ForeColor=light,TextAlign=ContentAlignment.MiddleLeft};Controls.Add(l);return l;}
+ var l=new Label{Text=s,Bounds=new Rectangle(x,y,width,height),Font=new Font("Segoe UI",size),BackColor=Color.Transparent,ForeColor=light,TextAlign=ContentAlignment.MiddleLeft};Controls.Add(l);return l;}
  Button B(string s,int x,int y,int width,Action a,bool purple=false){
- var b=new Button{Text=s,Bounds=new Rectangle(x,y,width,37),FlatStyle=FlatStyle.Flat,BackColor=purple?Color.FromArgb(101,68,206):card,Cursor=Cursors.Hand};
+ var b=new Pill{Text=s,Bounds=new Rectangle(x,y,width,37),FlatStyle=FlatStyle.Flat,BackColor=purple?App.Accent:card,ForeColor=purple?App.Navy:App.Ink,Cursor=Cursors.Hand};
  b.FlatAppearance.BorderSize=0;b.Click+=(o,e)=>Safe(a);Controls.Add(b);return b;}
  void Open(string uri){Process.Start(new ProcessStartInfo(uri){UseShellExecute=true});}
  void Tick(){
@@ -142,14 +143,19 @@ class Pulse:Form {
  }
  }catch(Exception e){if(!IsDisposed)result.Text=e.Message;}
  }
- public Pulse(){
- Text="GameShelf   /   FlexyLabs";BackColor=Color.FromArgb(16,17,28);ForeColor=Color.White;Font=new Font("Segoe UI",10);
+ protected override void OnPaint(PaintEventArgs e){
+ base.OnPaint(e);var g=e.Graphics;g.TranslateTransform(AutoScrollPosition.X,AutoScrollPosition.Y);
+ App.Cards(g,new Rectangle(10,55,788,325),new Rectangle(10,386,788,73),new Rectangle(10,466,788,122),new Rectangle(10,596,788,138));
+ App.Tile(g,new Rectangle(24,497,178,34),card);
+ }
+ public Pulse(){DoubleBuffered=true;
+ Text="GameShelf   /   FlexyLabs";BackColor=App.Navy;ForeColor=App.Ink;Font=new Font("Segoe UI",10);
  AutoScaleMode=AutoScaleMode.None;AutoScroll=true;AutoScrollMinSize=new Size(793,750);ClientSize=new Size(835,755);StartPosition=FormStartPosition.CenterScreen;
  B("‹  Kütüphane",24,12,155,()=>Hide(),true);
- L("GameShelf   /   Performans ve ağ",202,9,478,42,16).ForeColor=Color.White;
- live=L("",24,60,760,48,13);live.BackColor=card;live.ForeColor=Color.White;
+ L("GameShelf   /   Performans ve ağ",202,9,478,42,16).ForeColor=App.Ink;
+ live=L("",24,60,760,48,13);live.BackColor=Color.Transparent;live.ForeColor=App.Ink;
  L("01    UYGULAMALAR     /     Anlık bellek görüntüsü",24,115,740,30);
- list.Bounds=new Rectangle(24,147,760,150);list.BackColor=card;list.ForeColor=Color.White;list.View=View.Details;list.CheckBoxes=true;list.FullRowSelect=true;list.BorderStyle=BorderStyle.None;
+ list.Bounds=new Rectangle(24,147,760,150);list.BackColor=App.Surface;list.ForeColor=App.Ink;list.View=View.Details;list.CheckBoxes=true;list.FullRowSelect=true;list.BorderStyle=BorderStyle.None;
  list.Columns.Add("İşlem",340);list.Columns.Add("PID",90);list.Columns.Add("RAM",120);list.Columns.Add("Erişim",165);
  list.ItemCheck+=(o,e)=>{if(!((Row)list.Items[e.Index].Tag).can)e.NewValue=CheckState.Unchecked;};Controls.Add(list);
  B("Listeyi yenile",24,306,140,RefreshApps);B("Seçileni kapat",174,306,160,CloseApps,true);
@@ -160,7 +166,7 @@ class Pulse:Form {
  B("Çevrimdışı tarama seçenekleri",226,416,308,()=>Open("windowsdefender://threat"));
  B("Koruma geçmişi",544,416,240,()=>Open("windowsdefender://history"));
  L("03    AĞ     /     Son 20 örnek • Test, kütüphaneye dönünce sürer",24,464,760,28);
- target.Bounds=new Rectangle(24,502,178,30);target.Text="1.1.1.1";Controls.Add(target);
+ target.BackColor=card;target.ForeColor=App.Ink;target.BorderStyle=BorderStyle.None;target.Bounds=new Rectangle(36,506,152,30);target.Text="1.1.1.1";Controls.Add(target);
  toggle=B("Ping testi başlat",214,496,178,Network,true);B("Kaynak İzleyicisi",402,496,170,()=>Open(Path.Combine(Environment.SystemDirectory,"resmon.exe")));B("Başlangıç uygulamaları",582,496,202,()=>Open("ms-settings:startupapps"));
  net=L("Test başlatılana kadar ping gönderilmez.",24,538,760,49);
  L("04    OYUN     /     Kare süreleri ve Windows ayarları",24,591,760,30);

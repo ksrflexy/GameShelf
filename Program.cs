@@ -15,7 +15,7 @@ using System.Text.RegularExpressions;
 using System.Net;
 using System.Security.Cryptography;
 using Microsoft.Win32;
-[assembly:System.Reflection.AssemblyVersion("0.3.0.0")]
+[assembly:System.Reflection.AssemblyVersion("0.4.0.0")]
 [assembly:System.Reflection.AssemblyCompany("Batuhan Keser")]
 [assembly:System.Reflection.AssemblyProduct("GameShelf")]
 namespace GameShelf
@@ -46,7 +46,7 @@ partial class App : Form
         string p = FileAt(n);
         return File.Exists(p) ? File.ReadAllText(p) : "";
     }
-    static Color Ink = Color.FromArgb(241, 244, 250), Stone = Color.FromArgb(166, 180, 201),
+    internal static Color Ink = Color.FromArgb(241, 244, 250), Stone = Color.FromArgb(166, 180, 201),
                  Navy = Color.FromArgb(15, 19, 29), Card = Color.FromArgb(30, 37, 52),
                  Accent = ColorTranslator.FromHtml("#b69afb");
     static Font Face(float s, bool b = false)
@@ -55,7 +55,7 @@ partial class App : Form
     }
     Pulse pulse;
     Label Info;
-    static Color Mix(Color x, Color y, int f)
+    internal static Color Mix(Color x, Color y, int f)
     {
         return Color.FromArgb((x.R * f + y.R * (100 - f)) / 100, (x.G * f + y.G * (100 - f)) / 100,
                               (x.B * f + y.B * (100 - f)) / 100);
@@ -76,7 +76,7 @@ partial class App : Form
     }
     Button B(string s, int x, int y, int w, Action action, bool primary = false, int h = 41)
     {
-        var b = Put(new Button { Font = Face(14, true), Text = s, FlatStyle = FlatStyle.Flat,
+        var b = Put(new Pill { Font = Face(14, true), Text = s, FlatStyle = FlatStyle.Flat,
                                  BackColor = primary ? Accent : Card, ForeColor = primary ? Navy : Ink,
                                  Cursor = Cursors.Hand },
                     x, y, w, h);
@@ -103,7 +103,7 @@ partial class App : Form
     void Say(string s) { Info.Text = s; }
     CheckBox Check(string s, int x, int y, int w, bool enabled = false)
     {
-        return Put(new CheckBox { Text = s, ForeColor = Ink, Checked = enabled }, x, y, w, 32);
+        return Put(new CheckBox { BackColor=Surface,Text = s, ForeColor = Ink, Checked = enabled }, x, y, w, 32);
     }
     ComboBox Choices(int x, int y, int w, params string[] opts)
     {
@@ -173,17 +173,20 @@ partial class App : Form
         base.OnPaint(e);
         var g = e.Graphics;
         g.SmoothingMode = SmoothingMode.AntiAlias;
-        using (var p = Round(new Rectangle(28, 24, 53, 53), 25)) using (
-            var brush = new LinearGradientBrush(new Rectangle(28, 24, 53, 53), Accent, Mix(Accent, Navy, 55),
-                                                50)) g.FillPath(brush, p);
-        using (var f = Face(31, true))
-            TextRenderer.DrawText(g, "G", f, new Rectangle(28, 24, 53, 53), Navy,
-                                  TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
-        using (var h = Face(27, true)) TextRenderer.DrawText(g, Brand, h, new Point(95, 18), Ink);
-        using (var pen = new Pen(Card))
-        {
-            g.DrawLine(pen, 28, 100, 792, 100);
-            g.DrawLine(pen, 28, 490, 792, 490);
+        Cards(g,new Rectangle(12,103,572,380),new Rectangle(591,103,217,380));
+        Circle(g,Accent,26,17,62);
+        using(var f=Face(32,true))TextRenderer.DrawText(g,"G",f,new Rectangle(26,17,62,62),Navy,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
+        using(var f=Face(27,true))TextRenderer.DrawText(g,Brand,f,new Point(95,18),Ink);
+        Tile(g,new Rectangle(309,118,263,41),Card,20);
+        if(list!=null&&list.Items.Count==0){
+            Circle(g,Card,256,218,86);
+            Tile(g,new Rectangle(266,242,66,38),Accent,18);
+            using(var pen=new Pen(Navy,3)){
+                g.DrawLine(pen,278,261,292,261);g.DrawLine(pen,285,254,285,268);
+            }
+            Circle(g,Navy,307,261,6);Circle(g,Navy,315,254,6);
+            using(var f=Face(20,true))TextRenderer.DrawText(g,games.Count==0?T("İlk oyununu ekle","Add your first game"):T("Eşleşme yok","No matches"),f,new Rectangle(26,320,540,36),Ink,TextFormatFlags.HorizontalCenter);
+            using(var f=Face(15))TextRenderer.DrawText(g,games.Count==0?T("EXE ekle ile başla veya kütüphaneni tara.","Add an EXE or scan your game library."):T("Aramayı ve favori filtresini kontrol et.","Check your search and favorites filter."),f,new Rectangle(26,362,540,35),Stone,TextFormatFlags.HorizontalCenter);
         }
     }
     App()
@@ -197,12 +200,12 @@ partial class App : Form
         FormBorderStyle = FormBorderStyle.FixedSingle;
         MaximizeBox = false;
         StartPosition = FormStartPosition.CenterScreen;
-        BackColor = Navy;
+        Swatches();BackColor = Navy;
         ForeColor = Ink;
         Font = Face(15);
-        L(T("Steam, Epic Games ve yerel oyunlar", "Steam, Epic Games and local games"), 99, 55, 575, 28, 15,
+        L(T("Steam, Epic Games ve yerel oyunlar", "Steam, Epic Games and local games"), 99, 55, 319, 28, 15,
           false, Stone);
-        B(en ? "TR" : "EN", 730, 29, 62,
+        B(en ? "TR" : "EN", 730, 22, 62,
           () =>
           {
               if (en)
@@ -212,17 +215,17 @@ partial class App : Form
               Say(T("Dil değişikliği için yeniden aç.", "Reopen to switch language."));
           },
           false, 36);
-        Info = L(T("Hazır", "Ready"), 28, 495, 670, 44, 14, false, Stone);
-        L("v0.3.0", 740, 495, 60, 44, 13, true, Accent);
+        Info = L(T("Hazır", "Ready"), 28, 495, 344, 44, 14, false, Stone);
+        L("v0.4.0", 740, 495, 60, 44, 13, true, Accent);
         Setup();
         B("Pro Arena",425,22,138,()=>Page(false),true,34); B("Smart Mix",572,22,139,()=>Page(true),false,34);
         FormClosing+=(s,e)=>StopAudio();
-        var summary = L("", 28, 495, 670, 44, 14, true, Accent);
+        var summary = L("", 28, 495, 344, 44, 14, true, Accent);
         summary.Visible = false;
         var ticker = new Timer {Interval=1000};
         ticker.Tick += (sender,args) => {
             summary.Visible = (arena==null||!arena.Visible) && (mixer==null||!mixer.Visible) && pulse != null && !pulse.Visible && pulse.Summary != null;
-            if(summary.Visible){summary.Text=pulse.Summary;summary.BringToFront();}
+            if(summary.Visible){summary.Text=pulse.Summary.Replace("Hedef   ","").Replace("   •   "," · ");summary.BringToFront();}
         };
         ticker.Start();
         Disposed += (sender,args) => ticker.Dispose();
@@ -366,7 +369,7 @@ partial class App : Form
             list.Items.Add(g);
         if (list.Items.Count > 0)
             list.SelectedIndex = 0;
-        Say(list.Items.Count +
+        list.Visible=list.Items.Count>0;Invalidate();Say(list.Items.Count +
             T(" oyun   •   Çift tıklayarak başlat", " games   •   Double click to launch"));
     }
     void StartGame()
@@ -381,34 +384,36 @@ partial class App : Form
         L(T("Kütüphane", "Library"), 28, 114, 225, 44, 22, true);
         L(T("Ara", "Search"), 263, 118, 66, 36, 14, true, Stone);
         filter = Put(new TextBox { BackColor = Card, ForeColor = Ink, Font = Face(17),
-                                   BorderStyle = BorderStyle.FixedSingle },
-                     330, 123, 261, 32);
+                                   BorderStyle = BorderStyle.None },
+                     324, 129, 232, 32);
         only = Check(T("Sadece favoriler", "Favorites only"), 621, 120, 170);
         list =
-            Put(new ListBox { BorderStyle = BorderStyle.None, BackColor = Card, ForeColor = Ink,
-                              DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = 46, IntegralHeight = false },
-                28, 174, 550, 288);
+            Put(new ListBox { BorderStyle = BorderStyle.None, BackColor = Surface, ForeColor = Ink,
+                              DrawMode = DrawMode.OwnerDrawFixed, ItemHeight = 48, IntegralHeight = false },
+                28, 174, 539, 294);
         list.DrawItem += (s, e) =>
         {
-            if (e.Index < 0)
+            if (e.Index < 0 || e.Index >= list.Items.Count)
                 return;
             var a = (Game)list.Items[e.Index];
             var r = e.Bounds;
             bool sel = (e.State & DrawItemState.Selected) != 0;
-            using (var fill = new SolidBrush(sel ? Mix(Accent, Card, 19) : Card))
-                e.Graphics.FillRectangle(fill, r);
-            TextRenderer.DrawText(e.Graphics, stars.Contains(a.Link) ? "★" : "•", Font,
-                                  new Point(12, r.Top + 12), Accent);
-            TextRenderer.DrawText(e.Graphics, a.Title, Font, new Rectangle(43, r.Top, 337, r.Height), Ink,
+            e.Graphics.SmoothingMode=SmoothingMode.AntiAlias;
+            using(var brush=new SolidBrush(Surface))e.Graphics.FillRectangle(brush,r);
+            if(sel)Tile(e.Graphics,new Rectangle(0,r.Y+1,r.Width-2,r.Height-2),Card,21);
+            Circle(e.Graphics,sel?Accent:Card,6,r.Y+6,34);
+            TextRenderer.DrawText(e.Graphics,stars.Contains(a.Link)?"★":a.Title.Substring(0,1).ToUpperInvariant(),Font,new Rectangle(6,r.Y+6,34,34),sel?Navy:Accent,TextFormatFlags.VerticalCenter|TextFormatFlags.HorizontalCenter);
+            TextRenderer.DrawText(e.Graphics, a.Title, Font, new Rectangle(50, r.Top, 330, r.Height), Ink,
                                   TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis |
                                       TextFormatFlags.NoPrefix);
             TextRenderer.DrawText(e.Graphics, a.Store, Font, new Point(396, r.Top + 12), Stone);
         };
+        list.VisibleChanged+=(o,e)=>Invalidate();
         list.DoubleClick += (s, e) => Run(StartGame);
         filter.TextChanged += (s, e) => ShowGames();
         only.CheckedChanged += (s, e) => ShowGames();
-        B(T("Oyunu başlat", "Launch game"), 598, 174, 194, StartGame, true);
-        B(T("Favoriyi değiştir", "Toggle favorite"), 598, 229, 194,
+        B(T("Oyunu başlat", "Launch game"), 601, 174, 197, StartGame, true);
+        B(T("Favoriyi değiştir", "Toggle favorite"), 601, 229, 197,
           () =>
           {
               Game a = list.SelectedItem as Game;
@@ -420,7 +425,7 @@ partial class App : Form
               ShowGames();
               list.SelectedItem = a;
           });
-        B(T("EXE ekle", "Add EXE"), 598, 284, 194,
+        B(T("EXE ekle", "Add EXE"), 601, 284, 197,
           () =>
           {
               string p = Pick("Windows|*.exe");
@@ -433,8 +438,8 @@ partial class App : Form
                                    .Select(a => a.Link)));
               ShowGames();
           });
-        B(T("Yeniden tara", "Rescan"), 598, 339, 194, Scan);
-        B(T("Performans ve ağ", "Performance (TR)"), 598, 394, 194, () => {
+        B(T("Yeniden tara", "Rescan"), 601, 339, 197, Scan);
+        B(T("Performans ve ağ", "Performance (TR)"), 601, 394, 197, () => {
             if (pulse == null) {
                 pulse = new Pulse();
                 pulse.TopLevel = false;

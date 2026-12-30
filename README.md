@@ -4,13 +4,21 @@
 
 **CS2 & VALORANT pro settings · Spotify auto-ducking · Ping & RAM monitoring**
 
-[![Download GameShelf for Windows x64](https://img.shields.io/badge/Download_GameShelf_0.3.0-Windows_x64-8055da?style=for-the-badge&logo=github)](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip)
+[![Download GameShelf for Windows x64](https://img.shields.io/badge/Download_GameShelf_0.4.0-Windows_x64-8055da?style=for-the-badge&logo=github)](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip)
 
 **[Windows ZIP indir](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip)** · [SHA-256](SHA256SUMS.txt) · [Releases](https://github.com/ksrflexy/GameShelf/releases) · [English](#english)
 
 Windows 10/11 x64 · .NET Framework 4.8 · Kurulumsuz · İmzasız önizleme
 
 </div>
+
+## Rengini seç, oyununu başlat
+
+Kütüphanenin altındaki renklerden birine tıkla. Lavanta, nane, şeftali, deniz ve gece temaları tüm ekranlara uygulanır. GameShelf seçimini bir sonraki açılışta hatırlar.
+
+| Lavanta | Gece |
+| --- | --- |
+| [![GameShelf lavanta teması](screens/library.png)](screens/library.png) | [![GameShelf gece teması](screens/night.png)](screens/night.png) |
 
 ## XANTARES’in ayarlarını kendi farenle dene
 
@@ -42,7 +50,7 @@ Smart Mix ön plandaki oyuna, Shift’e, sol tıka ve ses seviyesine bakar. Mikr
 
 Açık belgelerini kaydet, tanıdığın uygulamaları seç ve kapatma isteği gönder. Kullanılabilir RAM farkı tüm sistemi kapsar. FPS analizi için ayrıca PresentMon CSV gerekir. Araç ağ rotasını değiştirmez ve performans artışı garanti etmez.
 
-*Görüntüler uygulamanın Mono üzerinde çalışan arayüzünden alındı. Çalma listeleri, süreçler, RAM ve ağ değerleri gösterim amaçlı örneklerdir.*
+*Görüntüler uygulamanın Mono üzerinde çalışan arayüzünden alındı. Oyun listesi, çalma listeleri, süreçler, RAM ve ağ değerleri gösterim amaçlı örneklerdir.*
 
 ## İlk çalıştırma
 
@@ -52,7 +60,7 @@ Açık belgelerini kaydet, tanıdığın uygulamaları seç ve kapatma isteği g
 
 ## English
 
-GameShelf is a portable Windows game launcher for Steam, Epic Games and local games. [Download the x64 ZIP](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip), extract it and run **GameShelf.exe**. The library supports English and Turkish. The new tools use Turkish controls.
+GameShelf is a portable Windows game launcher for Steam, Epic Games and local games. [Download the x64 ZIP](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip), extract it and run **GameShelf.exe**. Choose a color below the library to switch between five saved themes. The library supports English and Turkish. The new tools use Turkish controls.
 
 - **Pro Arena** includes 45 offline player profiles with DPI conversion, resolution and crosshair codes. Paste and confirm in-game.
 - **Smart Mix** lowers Spotify desktop volume on Shift, left click or loud game audio in CS2 and VALORANT. Playlist links stay local.
