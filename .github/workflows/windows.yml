@@ -36,7 +36,7 @@ jobs:
 
   preview:
     needs: test
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == '0a851b46148db8da49ed2d4748b8b6cee8c7cf22'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.before == 'd27e84405d9147cc9683268f4e2791ce4ac9f59c'
     permissions:
       contents: write
     runs-on: ubuntu-latest
