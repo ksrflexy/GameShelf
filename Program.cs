@@ -15,12 +15,12 @@ using System.Text.RegularExpressions;
 using System.Net;
 using System.Security.Cryptography;
 using Microsoft.Win32;
-[assembly:System.Reflection.AssemblyVersion("0.1.0.0")]
+[assembly:System.Reflection.AssemblyVersion("0.3.0.0")]
 [assembly:System.Reflection.AssemblyCompany("Batuhan Keser")]
 [assembly:System.Reflection.AssemblyProduct("GameShelf")]
 namespace GameShelf
 {
-class App : Form
+partial class App : Form
 {
     const string Brand = "GameShelf";
     static string Home =
@@ -53,6 +53,7 @@ class App : Form
     {
         return new Font("Segoe UI", s, b ? FontStyle.Bold : FontStyle.Regular, GraphicsUnit.Pixel);
     }
+    Pulse pulse;
     Label Info;
     static Color Mix(Color x, Color y, int f)
     {
@@ -212,8 +213,19 @@ class App : Form
           },
           false, 36);
         Info = L(T("Hazır", "Ready"), 28, 495, 670, 44, 14, false, Stone);
-        L("v0.1.0", 740, 495, 60, 44, 13, true, Accent);
+        L("v0.3.0", 740, 495, 60, 44, 13, true, Accent);
         Setup();
+        B("Pro Arena",425,22,138,()=>Page(false),true,34); B("Smart Mix",572,22,139,()=>Page(true),false,34);
+        FormClosing+=(s,e)=>StopAudio();
+        var summary = L("", 28, 495, 670, 44, 14, true, Accent);
+        summary.Visible = false;
+        var ticker = new Timer {Interval=1000};
+        ticker.Tick += (sender,args) => {
+            summary.Visible = (arena==null||!arena.Visible) && (mixer==null||!mixer.Visible) && pulse != null && !pulse.Visible && pulse.Summary != null;
+            if(summary.Visible){summary.Text=pulse.Summary;summary.BringToFront();}
+        };
+        ticker.Start();
+        Disposed += (sender,args) => ticker.Dispose();
     }
 
     [STAThread]
@@ -221,7 +233,7 @@ class App : Form
     {
         if (args.Length == 1 && args[0] == "--test")
         {
-            Test();
+            Test(); Metrics.Check(); ExtraTest();
             Console.WriteLine(Brand + " OK");
             return;
         }
@@ -422,7 +434,19 @@ class App : Form
               ShowGames();
           });
         B(T("Yeniden tara", "Rescan"), 598, 339, 194, Scan);
-        L("Steam  +  Epic Games", 598, 397, 195, 46, 14, true, Accent);
+        B(T("Performans ve ağ", "Performance (TR)"), 598, 394, 194, () => {
+            if (pulse == null) {
+                pulse = new Pulse();
+                pulse.TopLevel = false;
+                pulse.FormBorderStyle = FormBorderStyle.None;
+                pulse.Dock = DockStyle.Fill;
+                Controls.Add(pulse);
+                FormClosing += (sender, args) => pulse.Shutdown();
+            }
+            pulse.Show();
+            pulse.BringToFront();
+            pulse.Focus();
+        }, true);
         Shown += (s, e) => Run(Scan);
     }
     static void Test()

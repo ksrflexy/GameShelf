@@ -1,13 +1,10 @@
-## GameShelf 0.1.0 · Preview
+## GameShelf 0.3.0 • Windows x64 preview
 
-A searchable local launcher for Steam, Epic Games and manually selected Windows games.
+**Download GameShelf-win-x64.zip**, extract it and run GameShelf.exe. Requires .NET Framework 4.8. Unsigned preview with Turkish controls for the new tools.
 
-Steam, Epic Games ve kendi eklediğin oyunları tek listede ara.
+- Find 25 CS2 and 20 VALORANT profiles, convert sensitivity to your DPI and copy crosshair codes. Confirm imports inside the game.
+- Save Spotify playlist shortcuts and lower desktop Spotify volume while playing. Shift, left click and loud game audio trigger different levels.
+- Compare gateway and target latency, inspect RAM usage, request normal app closure and analyze PresentMon CSV files.
+- Background improvements include idle monitoring changes and asynchronous CSV processing.
 
-**Windows 10/11 x64 · .NET Framework 4.8 · TR / EN**
-
-Extract `GameShelf-win-x64.zip` and run `GameShelf.exe`. Unsigned preview. Keep Windows protections enabled.
-
-ZIP’i ayıkla ve `GameShelf.exe` dosyasını aç. Bu ön sürüm imzasızdır. Windows güvenlik ayarlarını açık tut.
-
-[Usage / Kullanım](https://github.com/ksrflexy/GameShelf#başlangıç) · [Issues](https://github.com/ksrflexy/GameShelf/issues)
+[See screenshots and setup instructions](https://github.com/ksrflexy/GameShelf#readme). Live game and Spotify compatibility still needs hands-on Windows testing.

@@ -1,0 +1,32 @@
+GameShelf • FlexyLabs | 0.3.0 önizleme
+Windows 10/11 x64, .NET Framework 4.8. ZIP'i çıkar, GameShelf.exe'yi normal kullanıcı olarak aç.
+İmzasız test sürümü. Kaynağı src klasöründe. Güvenlik korumalarını kapatma.
+
+Steam ve Epic Games oyunlarını tara veya EXE ekle. Performans ve ağ düğmesi aynı pencere içinde çalışır. Kütüphane düğmesiyle geri dön. Kaydırarak alt bölümlere ulaş. Test sürerken hedef özeti kütüphanenin altında görünür. Kaynak İzleyicisi > Ağ sekmesinden yoğun trafiği incele. Gereksiz indirmeleri ilgili uygulamada duraklatıp tekrar ölç. Otomatik trafik kısıtlaması veya QoS değişikliği yapılmaz. Performans paneli Türkçedir.
+PRO ARENA
+CS2 ve VALORANT düğmelerinden birini seç. Oyuncuyu ara, fare yazılımındaki gerçek DPI değerini gir. Aynı oyun içindeki dönüşüm oyuncunun DPI × hassasiyet / kendi DPI değerin. Varsayılan 800. Donanım DPI ayarını değiştirmez. Nişangâh kodunu kopyalayıp oyunun kendi içe aktarma menüsüne yapıştır. Önce mevcut ayarlarını kaydet. Hassasiyet ayrı kopyalanır, çözünürlük elle seçilir. Otomatik olarak oyun dosyası değiştirilmez.
+30 Aralık 2026 derlemesi. Popüler oyunculardan seçki, sıralama değildir. Ayarlar ve nişangâhlar farklı tarihlerden, değişebilir. Kodların tamamı oyun içinde denenmedi. Bazı CS2 kodları dönüştürülmüş yaklaşık eşleşmelerdir.
+https://prosettings.net/lists/cs2/
+https://prosettings.net/lists/valorant/
+https://crosshairgen.com/cs2-crosshair-codes/
+https://www.oneesports.gg/valorant/best-valorant-crosshair-codes-tenz-hiko/
+
+SMART MIX
+Spotify masaüstünde oturum aç. Liste adını ve Paylaş menüsünden kopyaladığın playlist bağlantısını ekle. Bağlantı kısayolları yerel saklanır, hesap eşitlemesi veya parça indirme yoktur. Spotify’da açıp oynatmayı başlat. Medya komutları Spotify penceresinin desteğine bağlıdır.
+İki uygulama da Windows varsayılan ses çıkışında olmalı. Etkinleştir düğmesinden sonra GameShelf açık kalsın. Oyun öndeyken Spotify Windows oturumu seçilen tavanla sınırlandırılır. Örnek olarak %40 tavan ve başlangıç %60 ise Shift %30, sol tık veya yüksek oyun sesi yaklaşık %13 verir. Tetikler çarpılmaz. Yoğun an yaklaşık 1,2 saniye tutulur. Sol tık menülerde de tetiklenebilir, çok kısa tıklar kaçabilir. Gerçek silah veya clutch sınıflandırması yok. Mikrofon kullanılmaz. Ses çıkışı değişirse kapatıp aç. Normal çıkışta geri yükleme denenir. Çökmede Windows ses karıştırıcısından Spotify düzeyini kontrol et. Windows, oyunlar ve Spotify ile canlı test yapılmadı.
+
+1. Bellek ve oyun
+Listede kendi oturumundaki erişilebilen işlemlerin çalışma kümesi gösterilir. Paylaşılan bellek nedeniyle rakamları toplama. Yüksek kullanım tek başına zararlı yazılım kanıtı değildir. Kaydettiğin ve tanıdığın uygulamaları seç. Normal pencere kapatma isteği reddedilebilir veya uygulama tepsiye gidebilir. Otomatik yeniden açılmaz. Sistem genelindeki RAM farkı başka işlemlerden de etkilenir. Başlangıç uygulamalarında gereksizlerini kendin devre dışı bırakabilirsin.
+Yüksek performans isteğe bağlıdır. Prizde dene, sıcaklık veya takılmalar artarsa eski plana dön. Bazı cihazlarda plan yoktur. Normal çıkışta geri alınır. Çökme durumunda uygulamayı yeniden açıp Eski plana dön seç. Önceki plan kimliği %LOCALAPPDATA%\GameShelf.previous dosyasındadır.
+
+2. Güvenlik
+Önce Windows Güvenliği'nden koruma güncellemelerini kontrol et. Tamamen bağlantısız çalışmak için interneti kendin kes. Tam tarama Defender'ın mevcut imzaları ve hariç tutma ayarlarıyla çalışır. Yönetici onayı sadece Defender komutu için istenir. Tarama sırasında oyun ölçümü yapma. PowerShell ekranında hata varsa taramayı Windows Güvenliği'nden kontrol et. Koruma geçmişinden önerilen eylemleri incele.
+Çevrimdışı tarama düğmesi Windows Güvenliği'ni açar. Tarama seçenekleri içinden Microsoft Defender Çevrimdışı'nı seç. Önce tüm çalışmalarını kaydet, bilgisayar yeniden başlar. Bu ayrı bir hızlı taramadır. Defender devre dışıysa özellikler çalışmayabilir.
+
+3. Ağ
+Durdurana veya uygulama kapanana kadar ping testi seçilen IP'ye ve bulunan ilk IPv4 ağ geçidine ICMP gönderir. Varsayılan hedef oyun sunucusu değildir. VPN ve çoklu adaptörde ağ geçidi farklı olabilir. Yanıtsız örnekler ICMP filtrelemesinden kaynaklanabilir. Jitter ardışık başarılı ölçümlerin ortalama mutlak farkıdır. Yerel gecikme artıyorsa Ethernet ile tekrar dene. Yükleme/indirme yapan uygulamaları duraklatıp karşılaştır. Tünelleme veya rota değiştirme yok.
+
+4. FPS
+PresentMon ayrıca edinilir. Tek oyun için virgülle ayrılmış, noktalı ondalık ve MsBetweenPresents içeren CSV kullan. İlk 500 bin geçerli örnekte en çok kayıtlı PID ve takas zinciri seçilir. Basit CSV beklenir, alan içinde virgül desteklenmez. P99 kare süresidir, GPU veya giriş gecikmesi değildir. Aynı sahneyi aynı süreyle tekrarla. Windows GPU tercihlerinden oyunun EXE'sini seçip yüksek performanslı GPU'yu deneyebilirsin. Ayarları tek tek değiştir ve oyunu yeniden başlat. Kazanç garanti edilmez.
+
+Derleme için src/GameShelf.csproj (.NET Framework 4.8). Mono ile hesaplama ve oyun ayrıştırma testleri geçti. Windows testi yapılmadı.
