@@ -1,4 +1,4 @@
-GameShelf • FlexyLabs | 0.6.0 önizleme
+GameShelf • FlexyLabs | 0.7.0 önizleme
 Kütüphanenin altındaki renk noktalarıyla temayı değiştir. Seçim yerel olarak kaydedilir.
 Windows 10/11 x64, .NET Framework 4.8. ZIP'i çıkar, GameShelf.exe'yi normal kullanıcı olarak aç.
 İmzasız test sürümü. Kaynağı src klasöründe. Güvenlik korumalarını kapatma.
@@ -13,9 +13,12 @@ https://crosshairgen.com/cs2-crosshair-codes/
 https://www.oneesports.gg/valorant/best-valorant-crosshair-codes-tenz-hiko/
 
 SMART MIX
-Liste ekle ile kısayol oluştur. Oyun sırasında Spotify ses tavanını sayı alanından değiştir. Düzenle menüsünde Shift, sol tık ve yüksek ses kurallarını ayrı ayrı seç. Tavan ve tikler kaydedilir.
-Spotify masaüstünde oturum aç. Liste adını ve Paylaş menüsünden kopyaladığın playlist bağlantısını ekle. Bağlantı kısayolları yerel saklanır, hesap eşitlemesi veya parça indirme yoktur. Spotify’da açıp oynatmayı başlat. Medya komutları Spotify penceresinin desteğine bağlıdır.
-İki uygulama da Windows varsayılan ses çıkışında olmalı. Etkinleştir düğmesinden sonra GameShelf açık kalsın. Oyun öndeyken Spotify Windows oturumu seçilen tavanla sınırlandırılır. Örnek olarak %40 tavan ve başlangıç %60 ise Shift %30, sol tık veya yüksek oyun sesi yaklaşık %13 verir. Tetikler çarpılmaz. Yoğun an yaklaşık 1,2 saniye tutulur. Sol tık menülerde de tetiklenebilir, çok kısa tıklar kaçabilir. Gerçek silah veya clutch sınıflandırması yok. Mikrofon kullanılmaz. Ses çıkışı değişirse kapatıp aç. Normal çıkışta geri yükleme denenir. Çökmede Windows ses karıştırıcısından Spotify düzeyini kontrol et. Windows, oyunlar ve Spotify ile canlı test yapılmadı.
+Spotify masaüstünde bir parça başlat. Oyunu ve Spotify’ı aynı varsayılan ses aygıtına yönlendir.
+İlk açılışta Yeni liste alanı görünür. Spotify’ın Paylaş menüsünden kopyaladığın liste bağlantısını yapıştır. Liste adını yazıp kaydet. Başka bir liste için Liste ekle düğmesini kullan. Bir liste seçip Spotify’da aç düğmesine tıkla. Çöp kutusu yalnızca yerel kısayolu kaldırır.
+Oynatma düğmeleri Spotify masaüstündeki mevcut sırayı kontrol eder. Albüm görselleri ve dalga dekoratiftir. Spotify hesabı eşitlenmez, parça indirilmez.
+Müzik tavanını sürükle, ok tuşlarıyla ince ayar yap veya yüzdeye tıklayıp 1 ile 100 arasında bir değer yaz. Shift tuşu, sol tık ve yüksek oyun sesi için istediğin kuralları işaretle. Sağ üstteki noktalar vurgu rengini değiştirir. Son seçili liste, kurallar, renk ve tavan yerel olarak saklanır.
+Otomatik ses anahtarını aç. GameShelf açık kalsın. CS2 veya VALORANT ön plandayken Spotify’ın Windows oturum sesi tavanla sınırlandırılır. Örneğin başlangıç sesi %60 ve tavan %40 ise Shift %30, sol tık veya yüksek oyun sesi %12,8 verir. Aynı anda tetiklenen kurallardan en düşük seviye geçerli olur. Menü tıklamaları da sesi kısabilir. Her atışı veya clutch anını tanımaz. Tuşlar kaydedilmez ve mikrofon kullanılmaz.
+Kapatırken önceki ses düzeyine dönülür. Cihazı değiştirirsen otomatik sesi kapatıp tekrar aç. Çökmede Spotify düzeyini Windows ses karıştırıcısından kontrol et. Oyun ve Spotify ile canlı kullanım testi bekleniyor.
 
 1. Bellek ve oyun
 Listede kendi oturumundaki erişilebilen işlemlerin çalışma kümesi gösterilir. Paylaşılan bellek nedeniyle rakamları toplama. Yüksek kullanım tek başına zararlı yazılım kanıtı değildir. Kaydettiğin ve tanıdığın uygulamaları seç. Normal pencere kapatma isteği reddedilebilir veya uygulama tepsiye gidebilir. Otomatik yeniden açılmaz. Sistem genelindeki RAM farkı başka işlemlerden de etkilenir. Başlangıç uygulamalarında gereksizlerini kendin devre dışı bırakabilirsin.

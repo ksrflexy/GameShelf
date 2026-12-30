@@ -15,7 +15,7 @@ using System.Text.RegularExpressions;
 using System.Net;
 using System.Security.Cryptography;
 using Microsoft.Win32;
-[assembly:System.Reflection.AssemblyVersion("0.6.0.0")]
+[assembly:System.Reflection.AssemblyVersion("0.7.0.0")]
 [assembly:System.Reflection.AssemblyCompany("Batuhan Keser")]
 [assembly:System.Reflection.AssemblyProduct("GameShelf")]
 namespace GameShelf
@@ -216,7 +216,7 @@ partial class App : Form
           },
           false, 36);
         Info = L(T("Hazır", "Ready"), 28, 495, 344, 44, 14, false, Stone);
-        L("v0.6.0", 740, 495, 60, 44, 13, true, Accent);
+        L("v0.7.0", 740, 495, 60, 44, 13, true, Accent);
         Setup();
         B("Pro Arena",425,22,138,()=>Page(false),true,34); B("Smart Mix",572,22,139,()=>Page(true),false,34);
         FormClosing+=(s,e)=>StopAudio();
@@ -243,6 +243,11 @@ partial class App : Form
 
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
+        if(args.Length==1 && args[0]=="--test-mix"){
+            try{ MixDesk.Smoke(); }
+            catch(Exception e){Console.Error.WriteLine(e);Environment.ExitCode=1;}
+            return;
+        }
         try
         {
             using (var single = new System.Threading.Mutex(true, @"Local\Batuhan." + Brand, out bool created))

@@ -1,1 +1,1 @@
-cb87ca8b6c71fd01a7c4550365f9927241bf1186898de2d563d6ad05a77fba05  GameShelf-win-x64.zip
+843ba65cfdcbf55e208559fd64a8ee7aea970d5f9ca779dda347b3fc28c8414f  GameShelf-win-x64.zip
