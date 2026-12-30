@@ -1,6 +1,6 @@
-## GameShelf 0.4.0 • Windows x64 preview
+## GameShelf 0.5.0 • Windows x64 preview
 
-Five new palettes, rounded controls and player avatars. Click a color below your library to switch themes instantly. Your choice is remembered locally.
+Smart Mix now puts Spotify playlists and audio rules side by side. Check individual triggers, drag the volume cap and see each level immediately. GameShelf remembers the cap and rules on this device.
 
 **Download GameShelf-win-x64.zip**, extract it and run GameShelf.exe. Requires .NET Framework 4.8. Unsigned preview with Turkish controls for the new tools.
 

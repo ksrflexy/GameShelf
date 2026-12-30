@@ -1,4 +1,4 @@
-GameShelf • FlexyLabs | 0.4.0 önizleme
+GameShelf • FlexyLabs | 0.5.0 önizleme
 Kütüphanenin altındaki renk noktalarıyla temayı değiştir. Seçim yerel olarak kaydedilir.
 Windows 10/11 x64, .NET Framework 4.8. ZIP'i çıkar, GameShelf.exe'yi normal kullanıcı olarak aç.
 İmzasız test sürümü. Kaynağı src klasöründe. Güvenlik korumalarını kapatma.
@@ -13,6 +13,7 @@ https://crosshairgen.com/cs2-crosshair-codes/
 https://www.oneesports.gg/valorant/best-valorant-crosshair-codes-tenz-hiko/
 
 SMART MIX
++ Liste ile kısayol ekle, çalmak istediğin listeyi tikle ve Spotify’da aç. Kaydırıcıyla ses tavanını değiştir. Shift, sol tık ve yüksek ses kuralları ayrı ayrı seçilebilir. Tavan ve tikler kaydedilir. Smart Mix her oturumda elle etkinleştirilir.
 Spotify masaüstünde oturum aç. Liste adını ve Paylaş menüsünden kopyaladığın playlist bağlantısını ekle. Bağlantı kısayolları yerel saklanır, hesap eşitlemesi veya parça indirme yoktur. Spotify’da açıp oynatmayı başlat. Medya komutları Spotify penceresinin desteğine bağlıdır.
 İki uygulama da Windows varsayılan ses çıkışında olmalı. Etkinleştir düğmesinden sonra GameShelf açık kalsın. Oyun öndeyken Spotify Windows oturumu seçilen tavanla sınırlandırılır. Örnek olarak %40 tavan ve başlangıç %60 ise Shift %30, sol tık veya yüksek oyun sesi yaklaşık %13 verir. Tetikler çarpılmaz. Yoğun an yaklaşık 1,2 saniye tutulur. Sol tık menülerde de tetiklenebilir, çok kısa tıklar kaçabilir. Gerçek silah veya clutch sınıflandırması yok. Mikrofon kullanılmaz. Ses çıkışı değişirse kapatıp aç. Normal çıkışta geri yükleme denenir. Çökmede Windows ses karıştırıcısından Spotify düzeyini kontrol et. Windows, oyunlar ve Spotify ile canlı test yapılmadı.
 

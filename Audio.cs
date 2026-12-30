@@ -43,7 +43,7 @@ class Audio{
  float f;v.Get(out f);music.Add(new Track{v=v,original=f,last=f});
  }}
  public static float Factor(bool shift,bool action){return action?.32f:shift?.75f:1f;}
- public string Step(float cap){
+ public string Step(float cap,bool walk,bool fire,bool loud){
  int pid;GetWindowThreadProcessId(GetForegroundWindow(),out pid);
  if(pid!=foreground||ticks%25==0){
  bool previous=active;
@@ -53,10 +53,10 @@ class Audio{
  }
  ticks++;
  if(!active&&music.Count>0&&music.TrueForAll(t=>t.last==t.original))return "Hazır • CS2 veya VALORANT ön plana gelince başlayacak.";
- bool shift=active&&GetAsyncKeyState(16)<0;
- bool action=active&&GetAsyncKeyState(1)<0;
- if(active)foreach(var m in game){float f;m.Peak(out f);if(f>.56f)action=true;}
- if(action)hold=15;
+ bool shift=active&&walk&&GetAsyncKeyState(16)<0;
+ bool action=active&&fire&&GetAsyncKeyState(1)<0;
+ if(active&&loud)foreach(var m in game){float f;m.Peak(out f);if(f>.56f)action=true;}
+ if(!fire&&!loud)hold=0;if(action)hold=15;
  var factor=Factor(shift,hold>0);
  if(hold>0)hold--;
  foreach(var t in music){

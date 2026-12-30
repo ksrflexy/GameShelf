@@ -4,7 +4,7 @@
 
 **CS2 & VALORANT pro settings · Spotify auto-ducking · Ping & RAM monitoring**
 
-[![Download GameShelf for Windows x64](https://img.shields.io/badge/Download_GameShelf_0.4.0-Windows_x64-8055da?style=for-the-badge&logo=github)](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip)
+[![Download GameShelf for Windows x64](https://img.shields.io/badge/Download_GameShelf_0.5.0-Windows_x64-8055da?style=for-the-badge&logo=github)](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip)
 
 **[Windows ZIP indir](https://github.com/ksrflexy/GameShelf/raw/refs/heads/main/GameShelf-win-x64.zip)** · [SHA-256](SHA256SUMS.txt) · [Releases](https://github.com/ksrflexy/GameShelf/releases) · [English](#english)
 
@@ -32,13 +32,13 @@ Kütüphanenin altındaki renklerden birine tıkla. Lavanta, nane, şeftali, den
 
 ## Shift’e bastığında Spotify kendiliğinden kısılsın
 
-Smart Mix’te ses tavanını %40 seçersen Shift ile %30’a, sol tıkta veya yüksek oyun sesinde %12,8’e iner. Hareket bittiğinde müzik yavaşça geri gelir. Bu örnek, Spotify’ın başlangıç sesi en az %40 olduğunda geçerli.
+Shift, sol tık ve yüksek ses için istediğin kuralları ayrı ayrı işaretle. Oyun sırasında uygulanan tavan ve tikler sonraki açılış için kaydedilir. Smart Mix’te ses tavanını %40 seçersen Shift ile %30’a, sol tıkta veya yüksek oyun sesinde %12,8’e iner. Hareket bittiğinde müzik yavaşça geri gelir. Bu örnek, Spotify’ın başlangıç sesi en az %40 olduğunda geçerli.
 
-[![Smart Mix çalma listeleri, Spotify oynatma düğmeleri ve otomatik ses seviyeleri](screens/mix.png)](screens/mix.png)
+[![Smart Mix çalma listeleri, Spotify oynatma düğmeleri ve tikli ses kuralları](screens/mix.png)](screens/mix.png)
 
 1. Spotify masaüstünde bir parça başlat. Oyunu ve Spotify’ı aynı varsayılan ses çıkışında kullan.
-2. İstersen çalma listesi bağlantısını yapıştırıp **Liste ekle** ile kaydet. GameShelf yalnızca yerel kısayol tutar.
-3. **Etkinleştir** düğmesine bas ve CS2 veya VALORANT’a dön. GameShelf açık kalsın.
+2. İstersen çalma listesi bağlantısını yapıştırıp **+ Liste** ile kaydet. GameShelf yalnızca yerel kısayol tutar.
+3. **Smart Mix’i aç** düğmesine bas ve CS2 veya VALORANT’a dön. GameShelf açık kalsın.
 
 Smart Mix ön plandaki oyuna, Shift’e, sol tıka ve ses seviyesine bakar. Mikrofonu kullanmaz. Menü tıklamaları da sesi kısabilir. Maç durumunu veya clutch anını tanımaz.
 

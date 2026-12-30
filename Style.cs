@@ -90,12 +90,13 @@ class SoftPanel:Panel{
  public SoftPanel(){DoubleBuffered=true;}
  protected override void OnPaint(PaintEventArgs e){
  base.OnPaint(e);var g=e.Graphics;
- if(Audio)App.Cards(g,new Rectangle(12,73,796,225),new Rectangle(12,307,796,220));
+ if(Audio)g.TranslateTransform(AutoScrollPosition.X,AutoScrollPosition.Y);
+ if(Audio)App.Cards(g,new Rectangle(20,83,425,482),new Rectangle(463,83,496,482),new Rectangle(20,582,939,49));
  else App.Cards(g,new Rectangle(12,65,261,460),new Rectangle(278,79,529,302),new Rectangle(278,391,529,134));
- foreach(TextBox t in Controls.OfType<TextBox>())App.Tile(g,new Rectangle(t.Left-8,t.Top-5,t.Width+16,t.Height+10),App.Card,16);
+ foreach(TextBox t in Controls.OfType<TextBox>().Where(x=>x.Visible))App.Tile(g,new Rectangle(t.Left-8,t.Top-5,t.Width+16,t.Height+10),App.Card,16);
  if(Audio){
  int[] bars={9,19,12,27,37,22,12,29,14,9,19,8};
- for(int i=0;i<bars.Length;i++)App.Tile(g,new Rectangle(679+i*9,42-bars[i]/2,5,bars[i]),App.Accent,2);
+ for(int i=0;i<bars.Length;i++)App.Tile(g,new Rectangle(823+i*9,42-bars[i]/2,5,bars[i]),App.Accent,2);
  }else{
  App.Circle(g,App.Card,737,92,50);
  using(var pen=new Pen(App.Accent,2)){g.DrawEllipse(pen,748,103,28,28);g.DrawLine(pen,762,99,762,111);g.DrawLine(pen,762,123,762,135);g.DrawLine(pen,744,117,756,117);g.DrawLine(pen,768,117,780,117);}
